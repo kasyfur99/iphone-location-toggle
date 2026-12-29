@@ -27,7 +27,11 @@ Use this only on a phone that you own. While it is on, all apps on the phone see
 1. Connect the phone to the second computer with the cable and accept "Trust This Computer".
 2. Make sure that a location command works through the cable:
    `python -m pymobiledevice3 developer dvt simulate-location set -- <lat> <lon>`
-3. Copy the pairing record **and** the pairing identity of this computer to the server. pymobiledevice3 keeps them in the `.pymobiledevice3` folder of your home folder. Without the identity, the server cannot connect to the phone.
+3. Copy the pairing record to the server. It is the file `remote_<identifier>.plist` in the `.pymobiledevice3` folder of your home folder. Put it in the same folder on the server. This file contains a private key, so keep it private.
+4. Give the server the host ID of this computer. The phone knows the pairing by a host ID that pymobiledevice3 calculates from the computer name, so a different computer is refused. To get the ID, run this on the computer that made the pairing:
+   `python -c "from pymobiledevice3.pair_records import generate_host_id; print(generate_host_id())"`
+   Then add the ID to the copy of the record on the server as the key `host_identifier`:
+   `python -c "import plistlib,sys; p=sys.argv[1]; d=plistlib.load(open(p,'rb')); d['host_identifier']=sys.argv[2]; plistlib.dump(d,open(p,'wb'))" <path to the plist> <host ID>`
 
 ### 3. Server
 
@@ -46,7 +50,8 @@ Use this only on a phone that you own. While it is on, all apps on the phone see
 
 4. Start it: `python spoof_service.py`
 5. To start it at each boot on Windows, make a scheduled task. Example:
-   `schtasks /create /tn SpoofService /sc onstart /ru SYSTEM /tr "python C:\path\to\spoof_service.py"`
+   `schtasks /create /tn SpoofService /sc onstart /ru SYSTEM /tr "C:\path\to\python.exe C:\path\to\spoof_service.py"`
+   Use the full path of `python.exe`. pymobiledevice3 must be installed for all users (`pip install` in an administrator prompt), or the SYSTEM account cannot find it.
 
 Keep `config.json` private. Let only your own Tailscale devices reach the port.
 
