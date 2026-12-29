@@ -77,3 +77,7 @@ All URLs need `?key=<token>`.
 - After a restart of the phone, unlock it one time before you use the button.
 - Simulated GPS does not change your IP address, and it does not make Bluetooth or local Wi-Fi devices reachable.
 - Tested with one iPhone 15 on iOS 27.2 and pymobiledevice3 11.83.2.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

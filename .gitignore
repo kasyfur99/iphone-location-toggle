@@ -2,6 +2,7 @@
 /*
 !/.gitignore
 !/README.md
+!/LICENSE
 !/server-setup/
 
 # Local settings, logs and pairing data must not be published.
