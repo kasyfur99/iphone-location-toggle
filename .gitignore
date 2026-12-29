@@ -1,0 +1,10 @@
+# Publish only the files listed below. All other files in this folder are private.
+/*
+!/.gitignore
+!/README.md
+!/server-setup/
+
+# Local settings, logs and pairing data must not be published.
+config.json
+*.log
+__pycache__/

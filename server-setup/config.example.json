@@ -1,0 +1,9 @@
+{
+  "phone_ip": "100.x.y.z",
+  "lat": 0.000000,
+  "lon": 0.000000,
+  "label": "My location",
+  "token": "put-a-long-random-string-here",
+  "port": 8765,
+  "home": "C:\\Users\\Administrator"
+}
